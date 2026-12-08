@@ -9,7 +9,7 @@ const Gallery = ({ images, title }) => {
         <img
           src={photos[0]}
           alt={title}
-          className="aspect-square w-full rounded-lg object-contain"
+          className="aspect-square w-full rounded-lg bg-tile object-contain"
         />
       </div>
 
@@ -26,7 +26,7 @@ const Gallery = ({ images, title }) => {
               <img
                 src={src}
                 alt=""
-                className="aspect-square w-full rounded-lg object-cover"
+                className="aspect-square w-full rounded-lg bg-tile object-cover"
               />
             </button>
           ))}

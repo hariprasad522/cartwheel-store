@@ -6,6 +6,8 @@ import { CATEGORIES } from "../lib/categories";
 import { formatINR } from "../lib/format";
 import { BUDGET, COUNTS } from "../data/mock";
 import CartDrawer from "./cart/CartDrawer";
+import ThemeToggle from "./themeToggle";
+import { useTheme } from "../lib/useTheme";
 
 const topLink = ({ isActive }) =>
   isActive
@@ -15,6 +17,8 @@ const topLink = ({ isActive }) =>
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  // inside the component, with your other hooks:
+  const { dark, toggle } = useTheme();
 
   const left = BUDGET.limit - BUDGET.used;
   const over = left < 0;
@@ -23,7 +27,7 @@ const Navbar = () => {
   return (
     <>
       {/* announcement bar */}
-      <div className="bg-ink px-4 py-2 text-center text-[13px] text-panel">
+      <div className="bg-bar px-4 py-2 text-center text-[13px] text-on-bar">
         Free delivery above ₹999 · <b className="text-marigold">New:</b> set a
         budget and watch it as you shop
       </div>
@@ -85,13 +89,17 @@ const Navbar = () => {
               </NavLink>
             </nav>
 
+            <div className="hidden md:block">
+              <ThemeToggle dark={dark} onToggle={toggle} />
+            </div>
+
             {/* budget chip */}
             <div
               className={`hidden shrink-0 items-center gap-2 rounded-full py-1 pr-3.5 pl-1 sm:flex ${
                 over ? "bg-over/10 text-over" : "bg-marigold-soft"
               }`}
             >
-              <BudgetRing used={BUDGET.used} limit={BUDGET.limit} size={36}/>
+              <BudgetRing used={BUDGET.used} limit={BUDGET.limit} size={36} />
               <span className="whitespace-nowrap text-[13px] font-semibold">
                 {label}
               </span>
@@ -154,29 +162,43 @@ const Navbar = () => {
               >
                 Compare
               </Link>
+
+              <button
+                type="button"
+                onClick={toggle}
+                className="block w-full border-t border-line py-3 text-left font-medium"
+              >
+                {dark ? "Light mode" : "Dark mode"}
+              </button>
             </Container>
           </nav>
         )}
 
         {/* category row */}
         <Container>
-          <nav
-            aria-label="Categories"
-            className="flex gap-7 overflow-x-auto whitespace-nowrap pb-3 text-sm font-medium"
-          >
-            {CATEGORIES.map((c) => (
-              <NavLink
-                key={c.slug}
-                to={`/category/${c.slug}`}
-                className={topLink}
-              >
-                {c.label}
+          <div className="relative">
+            <nav
+              aria-label="Categories"
+              className="flex gap-7 overflow-x-auto whitespace-nowrap pb-3 text-sm font-medium"
+            >
+              {CATEGORIES.map((c) => (
+                <NavLink
+                  key={c.slug}
+                  to={`/category/${c.slug}`}
+                  className={topLink}
+                >
+                  {c.label}
+                </NavLink>
+              ))}
+              <NavLink to="/category/deals" className="font-bold text-deal">
+                Deals
               </NavLink>
-            ))}
-            <NavLink to="/category/deals" className="font-bold text-deal">
-              Deals
-            </NavLink>
-          </nav>
+            </nav>
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-linear-to-l from-panel to-transparent md:hidden"
+            />
+          </div>
         </Container>
       </header>
       {cartOpen && <CartDrawer onClose={() => setCartOpen(false)} />}

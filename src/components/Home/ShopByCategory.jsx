@@ -14,7 +14,7 @@ const ShopByCategory = ({ products }) => (
             className="rounded-xl border border-line bg-panel p-2.5 text-center shadow-card transition hover:-translate-y-0.5 hover:shadow-pop"
           >
             {sample ? (
-              <img src={sample.thumbnail} alt="" loading="lazy" className="aspect-square w-full rounded-lg bg-line object-cover" />
+              <img src={sample.thumbnail} alt="" loading="lazy" className="aspect-square w-full rounded-lg bg-tile object-cover" />
             ) : (
               <div className="aspect-square w-full rounded-lg bg-line" />
             )}

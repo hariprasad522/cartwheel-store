@@ -2,19 +2,41 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --page: #faf7f2;
-  --panel: #ffffff;
-  --line: #e8e2d9;
-  --ink: #16162f;
-  --muted: #4b4b66;
+  color-scheme: light;
+  --page: #FAF7F2;
+  --panel: #FFFFFF;
+  --line: #E8E2D9;
+  --ink: #16162F;
+  --muted: #4B4B66;
+  --marigold-soft: #FEF3DC;
+  --marigold-ink: #7A4A00;
+  --safe: #0F766E;
+  --safe-soft: #DDF1EE;
+  --warn: #B45309;
+  --over: #B42318;
+  --deal: #B45309;
+  --bar: #16162F;
+  --elev-card: 0 1px 2px rgb(22 22 47 / 0.04);
+  --elev-pop: 0 12px 30px rgb(22 22 47 / 0.15);
 }
 
 .dark {
+  color-scheme: dark;
   --page: #0b0b14;
   --panel: #14141f;
   --line: #2e2e45;
   --ink: #ffffff;
   --muted: #a1a1b5;
+  --marigold-soft: #3a2d0f;
+  --marigold-ink: #fcd34d;
+  --safe: #2dd4bf;
+  --safe-soft: #0f2f2c;
+  --warn: #fbbf24;
+  --over: #f87171;
+  --deal: #fbbf24;
+  --bar: #1c1c2e;
+  --elev-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --elev-pop: 0 12px 30px rgb(0 0 0 / 0.55);
 }
 
 @theme inline {
@@ -23,21 +45,46 @@
   --color-line: var(--line);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
-  --color-marigold: #f5a524;
-  --color-marigold-soft: #fef3dc;
-  --color-safe-soft: #ddf1ee;
-  --color-marigold-ink: #7a4a00;
-  --shadow-card: 0 1px 2px rgb(22 22 47 / 0.04);
-  --shadow-pop: 0 12px 30px rgb(22 22 47 / 0.15);
-  --color-safe: #0f766e;
-  --color-warn: #b45309;
-  --color-over: #b42318;
-  --color-deal: #b45309;
+  --color-marigold-soft: var(--marigold-soft);
+  --color-marigold-ink: var(--marigold-ink);
+  --color-safe: var(--safe);
+  --color-safe-soft: var(--safe-soft);
+  --color-warn: var(--warn);
+  --color-over: var(--over);
+  --color-deal: var(--deal);
+  --color-bar: var(--bar);
+
+  /* same in both modes */
+  --color-marigold: #F5A524;
+  --color-on-marigold: #16162F;
+  --color-on-bar: #FFFFFF;
+  --color-tile: #E8E2D9;
+
+  --shadow-card: var(--elev-card);
+  --shadow-pop: var(--elev-pop);
+
   --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Bricolage Grotesque", ui-sans-serif, sans-serif;
+}
+
+html {
+  background-color: var(--page);
+  scrollbar-gutter: stable;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
 }
 
 @keyframes slide-in {
   from { transform: translateX(100%); }
   to   { transform: translateX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -1,7 +1,7 @@
 import Container from "./Container";
 
 const Footer = () => (
-  <footer className="mt-16 bg-ink py-10 text-panel">
+  <footer className="mt-16 bg-bar py-10 text-on-bar">
     <Container className="flex flex-col gap-8 md:flex-row md:justify-between">
       <div>
         <p className="font-display text-[22px] font-bold">CartWheel</p>

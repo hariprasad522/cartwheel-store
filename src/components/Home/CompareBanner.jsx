@@ -22,7 +22,7 @@ const CompareBanner = ({ products }) => (
             key={p.id}
             className={`rounded-xl border bg-panel p-2.5 ${i === 1 ? "border-2 border-marigold" : "border-line"}`}
           >
-            <img src={p.thumbnail} alt={p.title} loading="lazy" className="aspect-square w-full rounded-lg bg-line object-cover" />
+            <img src={p.thumbnail} alt={p.title} loading="lazy" className="aspect-square w-full rounded-lg bg-tile object-cover" />
             <p className="mt-2 font-bold tabular-nums">{formatINR(p.price)}</p>
             {i === 1 && <Badge>Best value</Badge>}
           </div>

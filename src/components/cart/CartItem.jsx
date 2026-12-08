@@ -11,7 +11,7 @@ const CartItem = ({ product, qty }) => {
         src={thumbnail}
         alt={title}
         loading="lazy"
-        className="size-20 shrink-0 rounded-lg bg-line object-cover sm:size-24"
+        className="size-20 shrink-0 rounded-lg bg-tile object-cover sm:size-24"
       />
 
       <div className="min-w-0 flex-1">

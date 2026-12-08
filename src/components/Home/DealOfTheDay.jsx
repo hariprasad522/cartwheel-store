@@ -27,7 +27,7 @@ const DealOfTheDay = ({ product }) => {
           <img
             src={product.thumbnail}
             alt={product.title}
-            className="aspect-square w-full rounded-lg bg-panel object-cover"
+            className="aspect-square w-full rounded-lg bg-tile object-cover"
           />
         </div>
       </div>

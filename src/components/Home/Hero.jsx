@@ -15,7 +15,7 @@ const Hero = ({ products }) => (
       <h1 className="mt-4 font-display text-5xl font-bold leading-[1.02] tracking-tight lg:text-[68px]">
         Shop smarter.
         <br />
-        Spend on <span className="rounded-lg bg-marigold px-2.5">purpose.</span>
+        Spend on <span className="rounded-lg text-on-marigold px-2.5">purpose.</span>
       </h1>
 
       <p className="mt-4 max-w-md text-lg text-muted">
@@ -60,7 +60,7 @@ const Hero = ({ products }) => (
               key={p.id}
               src={p.thumbnail}
               alt={p.title}
-              className="aspect-square w-full rounded-lg bg-line object-cover"
+              className="aspect-square w-full rounded-lg bg-tile object-cover"
             />
           ))
         : Array.from({ length: 4 }, (_, i) => (

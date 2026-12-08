@@ -1,14 +1,20 @@
-import { Link } from "react-router";
 import { useProducts } from "../../lib/useProducts";
+import Button from "../Button";
 import BudgetStatusBox from "./BudgetStatusBox";
 import { formatINR } from "../../lib/format";
 import { BUDGET } from "../../data/mock";
-import Button from "../Button";
+import { useRef } from "react";
+import { useModal } from "../../lib/useModal";
+
 
 const CartDrawer = ({ onClose }) => {
-  const { products } = useProducts();
+  const { products, loading } = useProducts();
+const panelRef = useRef(null);
+useModal(panelRef, onClose);
+
   const items = products.slice(0, 2).map((product) => ({ product, qty: 1 }));
   const subtotal = items.reduce((sum, item) => sum + item.product.price * item.qty, 0);
+  const isEmpty = !loading && items.length === 0;
 
   return (
     <div className="fixed inset-0 z-50">
@@ -16,13 +22,14 @@ const CartDrawer = ({ onClose }) => {
 
       <div
         role="dialog"
+        ref={panelRef}
         aria-modal="true"
         aria-labelledby="cart-drawer-title"
         className="absolute inset-y-0 right-0 flex w-full max-w-md animate-[slide-in_0.25s_ease-out] flex-col bg-panel p-6 shadow-pop motion-reduce:animate-none"
       >
         <div className="flex items-center justify-between">
           <h2 id="cart-drawer-title" className="font-display text-[28px] font-bold">
-            Your cart ({items.length})
+            Your cart{!loading && ` (${items.length})`}
           </h2>
           <button
             type="button"
@@ -34,28 +41,62 @@ const CartDrawer = ({ onClose }) => {
           </button>
         </div>
 
-        <ul className="mt-5 flex-1 space-y-3 overflow-y-auto">
-          {items.map(({ product, qty }) => (
-            <li key={product.id} className="flex items-center gap-3 rounded-xl border border-line bg-panel p-3">
-              <img src={product.thumbnail} alt="" className="size-18 shrink-0 rounded-lg bg-line object-cover" />
-              <div className="min-w-0">
-                <p className="line-clamp-2 font-semibold">{product.title}</p>
-                <p className="text-[13px] text-muted">{formatINR(product.price)} · Qty {qty}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
+        {loading && (
+          <div className="mt-5 flex-1 space-y-3" aria-hidden="true">
+            <div className="h-24 animate-pulse rounded-xl bg-line" />
+            <div className="h-24 animate-pulse rounded-xl bg-line" />
+          </div>
+        )}
 
-        <p className="mt-4 flex justify-between">
-          <span>Subtotal</span>
-          <b className="tabular-nums">{formatINR(subtotal)}</b>
-        </p>
+        {isEmpty && (
+          <div className="flex flex-1 flex-col items-center justify-center text-center">
+            <h3 className="font-display text-2xl font-bold">Your cart is empty</h3>
+            <p className="mt-2 max-w-xs text-muted">
+              Your {formatINR(BUDGET.limit)} budget is untouched. Add something you love.
+            </p>
+            <Button to="/products" onClick={onClose} className="mt-5">
+              Start shopping
+            </Button>
+          </div>
+        )}
 
-        <div className="my-3">
-          <BudgetStatusBox subtotal={subtotal} limit={BUDGET.limit} size={44} />
-        </div>
+        {!loading && !isEmpty && (
+          <>
+            <ul className="mt-5 flex-1 space-y-3 overflow-y-auto">
+              {items.map(({ product, qty }) => (
+                <li
+                  key={product.id}
+                  className="flex items-center gap-3 rounded-xl border border-line bg-panel p-3"
+                >
+                  <img
+                    src={product.thumbnail}
+                    alt=""
+                    className="size-18 shrink-0 rounded-lg bg-tile object-cover"
+                  />
+                  <div className="min-w-0">
+                    <p className="line-clamp-2 font-semibold">{product.title}</p>
+                    <p className="text-[13px] text-muted">
+                      {formatINR(product.price)} · Qty {qty}
+                    </p>
+                  </div>
+                </li>
+              ))}
+            </ul>
 
-        <Button to="/cart" onClick={onClose} className="w-full">Review cart</Button>
+            <p className="mt-4 flex justify-between">
+              <span>Subtotal</span>
+              <b className="tabular-nums">{formatINR(subtotal)}</b>
+            </p>
+
+            <div className="my-3">
+              <BudgetStatusBox subtotal={subtotal} limit={BUDGET.limit} size={44} />
+            </div>
+
+            <Button to="/cart" onClick={onClose} className="w-full">
+              Review cart
+            </Button>
+          </>
+        )}
       </div>
     </div>
   );

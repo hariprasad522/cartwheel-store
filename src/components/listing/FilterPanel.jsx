@@ -3,7 +3,7 @@ import { CATEGORIES } from "../../lib/categories";
 import { formatINR } from "../../lib/format";
 import { BUDGET } from "../../data/mock";
 
-const FilterPanel = () => (
+const FilterPanel = ({ selected = null }) => (
   <div className="space-y-6">
     {/* categories */}
     <fieldset>
@@ -12,7 +12,7 @@ const FilterPanel = () => (
         <label key={c.slug} className="flex min-h-10 cursor-pointer items-center gap-3">
           <input
             type="checkbox"
-            defaultChecked={c.slug === "electronics"}
+            defaultChecked={c.slug === selected}
             className="size-5 accent-ink"
           />
           {c.label}

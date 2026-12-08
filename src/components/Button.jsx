@@ -2,7 +2,7 @@ import { Link } from "react-router";
 
 const VARIANTS = {
   primary: "bg-ink text-panel hover:opacity-90",
-  accent: "bg-marigold text-ink hover:brightness-95",
+  accent: "bg-marigold text-on-marigold hover:brightness-95",
   outline: "border border-ink bg-panel text-ink hover:bg-page",
 };
 

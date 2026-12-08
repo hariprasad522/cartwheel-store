@@ -1,15 +1,18 @@
+import { useRef } from "react";
 import Button from "../Button";
 import FilterPanel from "./FilterPanel";
+import { useModal } from "../../lib/useModal";
 
-const FilterSheet = ({ open, onClose, count }) => {
-  if (!open) return null;
+const FilterSheet = ({ onClose, count, selected }) => {
+  const panelRef = useRef(null);
+  useModal(panelRef, onClose);
 
   return (
     <div className="fixed inset-0 z-50 lg:hidden">
-      {/* dark backdrop, click to close */}
       <div className="absolute inset-0 bg-ink/50" onClick={onClose} aria-hidden="true" />
 
       <div
+        ref={panelRef}
         role="dialog"
         aria-modal="true"
         aria-labelledby="filters-title"
@@ -27,7 +30,7 @@ const FilterSheet = ({ open, onClose, count }) => {
           </button>
         </div>
 
-        <FilterPanel />
+        <FilterPanel selected={selected} />
 
         <div className="sticky bottom-0 -mx-5 -mb-5 mt-6 flex gap-3 border-t border-line bg-panel p-4">
           <Button variant="outline" className="flex-1">Clear</Button>

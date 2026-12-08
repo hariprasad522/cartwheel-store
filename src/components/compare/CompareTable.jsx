@@ -51,7 +51,7 @@ const CompareTable = ({ products }) => {
           </td>
           {products.map((p, i) => (
             <th key={p.id} scope="col" className={`p-4 text-left align-top font-normal ${tint(i)}`}>
-              <img src={p.thumbnail} alt="" className="mb-2 size-24 rounded-lg bg-line object-cover" />
+              <img src={p.thumbnail} alt="" className="mb-2 size-24 rounded-lg bg-tile object-cover" />
               <Link to={`/product/${p.id}`} className="font-bold hover:underline">
                 {p.title}
               </Link>

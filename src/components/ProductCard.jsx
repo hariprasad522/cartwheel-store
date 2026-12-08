@@ -15,7 +15,7 @@ const ProductCard = ({ product, saved = false }) => {
             src={thumbnail}
             alt={title}
             loading="lazy"
-            className="aspect-square w-full rounded-lg bg-line object-cover"
+            className="aspect-square w-full rounded-lg bg-tile object-cover"
           />
         </Link>
         {discount > 0 && (
