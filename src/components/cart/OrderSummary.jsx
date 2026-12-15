@@ -1,10 +1,11 @@
 import Button from "../Button";
 import BudgetStatusBox from "./BudgetStatusBox";
 import { formatINR } from "../../lib/format";
-import { BUDGET } from "../../data/mock";
+import { useBudget } from "../../lib/useBudget";
 
 const OrderSummary = ({ subtotal }) => {
-  
+  const { limit } = useBudget();
+
   return (
     <aside
       aria-label="Order summary"
@@ -17,11 +18,9 @@ const OrderSummary = ({ subtotal }) => {
         <b className="text-lg tabular-nums">{formatINR(subtotal)}</b>
       </p>
 
-      <BudgetStatusBox subtotal={subtotal} limit={BUDGET.limit} />
+      <BudgetStatusBox subtotal={subtotal} limit={limit} />
 
-      <Button variant="accent" className="mt-4 w-full">
-        Checkout
-      </Button>
+      <Button variant="accent" className="mt-4 w-full">Checkout</Button>
     </aside>
   );
 };

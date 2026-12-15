@@ -1,39 +1,12 @@
-import { useEffect, useState } from "react";
-import { normalizeProduct } from "./products";
+import { useContext } from "react";
+import { ProductsContext } from "../context/productsContext";
 
 export const useProducts = () => {
-  const [state, setState] = useState({
-    products: [],
-    loading: true,
-    error: null,
-  });
+  const value = useContext(ProductsContext);
 
-  useEffect(() => {
-    const controller = new AbortController();
+  if (!value) {
+    throw new Error("useProducts must be used inside <ProductsProvider>");
+  }
 
-    fetch("https://dummyjson.com/products?limit=0", { signal: controller.signal })
-      .then((res) => {
-        if (!res.ok) throw new Error("Error");
-        return res.json();
-      })
-      .then((data) => {
-        console.log([...new Set(data.products.map((p) => p.category))]);
-        setState({
-          products: data.products.map(normalizeProduct).filter(Boolean),
-          loading: false,
-          error: null,
-        });
-      })
-      .catch((err) => {
-        if (err.name !== "AbortError")
-          setState({
-            products: [],
-            loading: false,
-            error: err.message,
-          });
-      });
-
-    return () => controller.abort();
-  }, []);
-  return state;
+  return value;
 };

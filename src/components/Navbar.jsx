@@ -4,10 +4,12 @@ import BudgetRing from "./BudgetRing";
 import Container from "./Container";
 import { CATEGORIES } from "../lib/categories";
 import { formatINR } from "../lib/format";
-import { BUDGET, COUNTS } from "../data/mock";
+import { COUNTS } from "../data/mock";
 import CartDrawer from "./cart/CartDrawer";
 import ThemeToggle from "./themeToggle";
 import { useTheme } from "../lib/useTheme";
+import { useCart } from "../lib/useCart";
+import { useBudget } from "../lib/useBudget";
 
 const topLink = ({ isActive }) =>
   isActive
@@ -17,12 +19,13 @@ const topLink = ({ isActive }) =>
 const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
-  // inside the component, with your other hooks:
   const { dark, toggle } = useTheme();
+  
 
-  const left = BUDGET.limit - BUDGET.used;
-  const over = left < 0;
-  const label = over ? `${formatINR(-left)} over` : `${formatINR(left)} left`;
+ const { count } = useCart();
+const { limit, used, left } = useBudget();
+const over = left < 0;
+const label = over ? `${formatINR(-left)} over` : `${formatINR(left)} left`;
 
   return (
     <>
@@ -99,7 +102,7 @@ const Navbar = () => {
                 over ? "bg-over/10 text-over" : "bg-marigold-soft"
               }`}
             >
-              <BudgetRing used={BUDGET.used} limit={BUDGET.limit} size={36} />
+              <BudgetRing used={used} limit={limit} size={36} />
               <span className="whitespace-nowrap text-[13px] font-semibold">
                 {label}
               </span>
@@ -111,7 +114,7 @@ const Navbar = () => {
               aria-haspopup="dialog"
               className="inline-flex min-h-11 items-center rounded-lg bg-ink px-4 text-sm font-semibold text-panel"
             >
-              Cart ({COUNTS.cart})
+              Cart ({count})
             </button>
 
             <button
@@ -140,11 +143,11 @@ const Navbar = () => {
                   over ? "bg-over/10" : "bg-marigold-soft"
                 }`}
               >
-                <BudgetRing used={BUDGET.used} limit={BUDGET.limit} size={44} />
+                <BudgetRing used={used} limit={limit} size={44} />
                 <div>
                   <p className="font-semibold">{label} left</p>
                   <p className="text-[13px] text-muted">
-                    of {formatINR(BUDGET.limit)} budget
+                    of {formatINR(limit)} budget
                   </p>
                 </div>
               </div>

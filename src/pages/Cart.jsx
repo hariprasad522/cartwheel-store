@@ -4,10 +4,12 @@ import CartItem from "../components/cart/CartItem";
 import OrderSummary from "../components/cart/OrderSummary";
  import ErrorState from "../components/ErrorState";
  import StateMessage from "../components/StateMessage";
+ import { useCart } from "../lib/useCart";
 
 const Cart = () => {
-  const { products, loading, error } = useProducts();
 
+   const { loading, error } = useProducts();
+  const { lines, subtotal } = useCart();
  
 
 if (error) {
@@ -18,13 +20,9 @@ if (error) {
   );
 }
 
-  // Design phase: pretend the first 3 products are in the cart, 1 of each.
-  const items = products.slice(0, 3).map((product) => ({ product, qty: 1 }));
-
-  // Add up price × quantity for every item.
-  const subtotal = items.reduce((sum, item) => sum + item.product.price * item.qty, 0);
+ 
   
-if (!loading && items.length === 0) {
+if (!loading && lines.length === 0) {
   return (
     <Container className="py-12">
       <StateMessage
@@ -43,11 +41,9 @@ if (!loading && items.length === 0) {
 
       <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
         <ul className="grid gap-4">
-          {loading
-            ? Array.from({ length: 3 }, (_, i) => (
-                <li key={i} className="h-32 animate-pulse rounded-xl bg-line" />
-              ))
-            : items.map((item) => <CartItem key={item.product.id} {...item} />)}
+           {loading
+      ? Array.from({ length: 3 }, (_, i) => <li key={i} className="h-32 animate-pulse rounded-xl bg-line" />)
+      : lines.map(({ product, qty }) => <CartItem key={product.id} product={product} qty={qty} />)}
         </ul>
 
         <OrderSummary subtotal={subtotal} />

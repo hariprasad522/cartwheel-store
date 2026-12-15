@@ -2,10 +2,13 @@ import { Link } from "react-router";
 import { formatINR } from "../lib/format";
 import Badge from "./Badge";
 import Button from "./Button";
+import { useCart } from "../lib/useCart";
 
 const ProductCard = ({ product, saved = false }) => {
-  const { id, title, thumbnail, price, mrp, discount, rating } = product;
-  console.log({ product, price, mrp });
+  // inside the component, add `inStock` to your destructured fields:
+  const { id, title, thumbnail, price, mrp, discount, rating, inStock } =
+    product;
+  const { addItem } = useCart();
 
   return (
     <article className="flex flex-col rounded-xl border border-line bg-panel p-3 shadow-card transition hover:-translate-y-0.5 hover:shadow-pop">
@@ -58,7 +61,13 @@ const ProductCard = ({ product, saved = false }) => {
       </p>
 
       <div className="mt-auto pt-3">
-        <Button className="w-full">Add to cart</Button>
+        <Button
+          className="w-full"
+          disabled={!inStock}
+          onClick={() => addItem(id)}
+        >
+          {inStock ? "Add to cart" : "Out of stock"}
+        </Button>
       </div>
     </article>
   );
