@@ -12,19 +12,22 @@ import { CATEGORIES } from "../lib/categories";
 import { formatINR } from "../lib/format";
 import ErrorState from "../components/ErrorState";
 import StateMessage from "../components/StateMessage";
+import { useState } from "react";
+import { useCart } from "../lib/useCart";
 
 const ProductDetail = () => {
   const { id } = useParams();
   const { products, loading, error } = useProducts();
+  const { addItem } = useCart();
+  const [quantity, setQuantity] = useState(1);
 
-
-if (error) {
-  return (
-    <Container className="py-12">
-      <ErrorState />
-    </Container>
-  );
-}
+  if (error) {
+    return (
+      <Container className="py-12">
+        <ErrorState />
+      </Container>
+    );
+  }
 
   if (loading) {
     return (
@@ -39,18 +42,22 @@ if (error) {
   const product = products.find((p) => p.id === Number(id));
 
   if (!product) {
-  return (
-    <Container className="py-12">
-      <StateMessage
-        title="Product not found"
-        text="It may have been removed or the link is wrong."
-        action={{ label: "Browse products", to: "/products" }}
-      />
-    </Container>
-  );
-}
+    return (
+      <Container className="py-12">
+        <StateMessage
+          title="Product not found"
+          text="It may have been removed or the link is wrong."
+          action={{ label: "Browse products", to: "/products" }}
+        />
+      </Container>
+    );
+  }
 
-  const categoryLabel = CATEGORIES.find((c) => c.slug === product.category)?.label;
+  const total = product.price * quantity;
+
+  const categoryLabel = CATEGORIES.find(
+    (c) => c.slug === product.category,
+  )?.label;
   const stock = !product.inStock
     ? { text: "Out of stock", className: "text-over" }
     : product.lowStock
@@ -67,9 +74,14 @@ if (error) {
   return (
     <Container className="pt-7">
       <nav aria-label="Breadcrumb" className="text-sm text-muted">
-        <Link to="/" className="hover:text-ink">Home</Link> /{" "}
-        <Link to="/products" className="hover:text-ink">Products</Link> /{" "}
-        <span aria-current="page">{product.title}</span>
+        <Link to="/" className="hover:text-ink">
+          Home
+        </Link>{" "}
+        /{" "}
+        <Link to="/products" className="hover:text-ink">
+          Products
+        </Link>{" "}
+        / <span aria-current="page">{product.title}</span>
       </nav>
 
       <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-14">
@@ -115,20 +127,33 @@ if (error) {
           )}
 
           <div className="flex items-center gap-3">
-            <QuantityStepper />
+            <QuantityStepper
+              value={quantity}
+              name={product.title}
+              onChange={setQuantity}
+            />
             <div className="hidden flex-1 lg:block">
-              <Button variant="accent" className="w-full" disabled={!product.inStock}>
+              <Button
+                variant="accent"
+                className="w-full"
+                disabled={!product.inStock}
+                onClick={() => addItem(product.id, quantity)}
+              >
                 Add to cart
               </Button>
             </div>
             <Button variant="outline">Compare</Button>
           </div>
 
-          <BudgetCheck price={product.price} />
+          <BudgetCheck price={total} />
         </div>
       </div>
 
-      <MobileBuyBar price={product.price} disabled={!product.inStock} />
+      <MobileBuyBar
+        total={total}
+        disabled={!product.inStock}
+        onAdd={() => addItem(product.id, quantity)}
+      />
     </Container>
   );
 };

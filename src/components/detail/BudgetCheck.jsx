@@ -1,15 +1,17 @@
 import BudgetRing from "../BudgetRing";
 import { formatINR } from "../../lib/format";
 import { purchaseSummary } from "../../lib/budget";
-import { BUDGET } from "../../data/mock";
+import { useBudget } from "../../lib/useBudget";
 
 const BudgetCheck = ({ price }) => {
-  const { status, after, left, title } = purchaseSummary(price, BUDGET.used, BUDGET.limit);
+
+  const { used, limit } = useBudget();
+const { status, after, left, title } = purchaseSummary(price, used, limit);
 
   const detail =
     status === "over"
-      ? `This is ${formatINR(-left)} more than your ${formatINR(BUDGET.limit)} budget.`
-      : `Uses ${formatINR(price)} of your ${formatINR(BUDGET.limit)} budget. ${formatINR(left)} would be left.`;
+      ? `This is ${formatINR(-left)} more than your ${formatINR(limit)} budget.`
+      : `Uses ${formatINR(price)} of your ${formatINR(limit)} budget. ${formatINR(left)} would be left.`;
 
   return (
     <div
@@ -17,7 +19,7 @@ const BudgetCheck = ({ price }) => {
         status === "over" ? "bg-over/10" : "bg-marigold-soft"
       }`}
     >
-      <BudgetRing used={after} limit={BUDGET.limit} size={56} />
+      <BudgetRing used={after} limit={limit} size={56} />
       <div>
         <p className="font-bold">{title}</p>
         <p className="text-sm text-muted">{detail}</p>

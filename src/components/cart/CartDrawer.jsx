@@ -2,23 +2,27 @@ import { useProducts } from "../../lib/useProducts";
 import Button from "../Button";
 import BudgetStatusBox from "./BudgetStatusBox";
 import { formatINR } from "../../lib/format";
-import { BUDGET } from "../../data/mock";
 import { useRef } from "react";
 import { useModal } from "../../lib/useModal";
-
+import { useCart } from "../../lib/useCart";
+import { useBudget } from "../../lib/useBudget";
 
 const CartDrawer = ({ onClose }) => {
-  const { products, loading } = useProducts();
-const panelRef = useRef(null);
-useModal(panelRef, onClose);
+  const { loading } = useProducts();
+  const { lines, subtotal, count } = useCart();
+  const { limit } = useBudget();
+  const isEmpty = !loading && lines.length === 0;
 
-  const items = products.slice(0, 2).map((product) => ({ product, qty: 1 }));
-  const subtotal = items.reduce((sum, item) => sum + item.product.price * item.qty, 0);
-  const isEmpty = !loading && items.length === 0;
+  const panelRef = useRef(null);
+  useModal(panelRef, onClose);
 
   return (
     <div className="fixed inset-0 z-50">
-      <div className="absolute inset-0 bg-ink/50" onClick={onClose} aria-hidden="true" />
+      <div
+        className="absolute inset-0 bg-ink/50"
+        onClick={onClose}
+        aria-hidden="true"
+      />
 
       <div
         role="dialog"
@@ -28,8 +32,11 @@ useModal(panelRef, onClose);
         className="absolute inset-y-0 right-0 flex w-full max-w-md animate-[slide-in_0.25s_ease-out] flex-col bg-panel p-6 shadow-pop motion-reduce:animate-none"
       >
         <div className="flex items-center justify-between">
-          <h2 id="cart-drawer-title" className="font-display text-[28px] font-bold">
-            Your cart{!loading && ` (${items.length})`}
+          <h2
+            id="cart-drawer-title"
+            className="font-display text-[28px] font-bold"
+          >
+            Your cart{!loading && ` (${count})`}
           </h2>
           <button
             type="button"
@@ -50,9 +57,12 @@ useModal(panelRef, onClose);
 
         {isEmpty && (
           <div className="flex flex-1 flex-col items-center justify-center text-center">
-            <h3 className="font-display text-2xl font-bold">Your cart is empty</h3>
+            <h3 className="font-display text-2xl font-bold">
+              Your cart is empty
+            </h3>
             <p className="mt-2 max-w-xs text-muted">
-              Your {formatINR(BUDGET.limit)} budget is untouched. Add something you love.
+              Your {formatINR(limit)} budget is untouched. Add something you
+              love.
             </p>
             <Button to="/products" onClick={onClose} className="mt-5">
               Start shopping
@@ -63,7 +73,7 @@ useModal(panelRef, onClose);
         {!loading && !isEmpty && (
           <>
             <ul className="mt-5 flex-1 space-y-3 overflow-y-auto">
-              {items.map(({ product, qty }) => (
+              {lines.map(({ product, qty }) => (
                 <li
                   key={product.id}
                   className="flex items-center gap-3 rounded-xl border border-line bg-panel p-3"
@@ -74,7 +84,9 @@ useModal(panelRef, onClose);
                     className="size-18 shrink-0 rounded-lg bg-tile object-cover"
                   />
                   <div className="min-w-0">
-                    <p className="line-clamp-2 font-semibold">{product.title}</p>
+                    <p className="line-clamp-2 font-semibold">
+                      {product.title}
+                    </p>
                     <p className="text-[13px] text-muted">
                       {formatINR(product.price)} · Qty {qty}
                     </p>
@@ -89,7 +101,7 @@ useModal(panelRef, onClose);
             </p>
 
             <div className="my-3">
-              <BudgetStatusBox subtotal={subtotal} limit={BUDGET.limit} size={44} />
+              <BudgetStatusBox subtotal={subtotal} limit={limit} size={44} />
             </div>
 
             <Button to="/cart" onClick={onClose} className="w-full">
