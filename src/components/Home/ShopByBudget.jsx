@@ -15,7 +15,7 @@ const ShopByBudget = () => (
         return (
           <Link
             key={amount}
-            to="/products"
+            to={`/products?max=${amount}`}
             className={`${base} ${dark ? "border-ink bg-ink text-panel" : "border-line bg-panel"}`}
           >
             <p className={dark ? "opacity-70" : "text-muted"}>Under</p>

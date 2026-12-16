@@ -4,12 +4,13 @@ import BudgetRing from "./BudgetRing";
 import Container from "./Container";
 import { CATEGORIES } from "../lib/categories";
 import { formatINR } from "../lib/format";
-import { COUNTS } from "../data/mock";
 import CartDrawer from "./cart/CartDrawer";
 import ThemeToggle from "./themeToggle";
 import { useTheme } from "../lib/useTheme";
 import { useCart } from "../lib/useCart";
 import { useBudget } from "../lib/useBudget";
+import { leftLabel } from "../lib/budget";
+import { useWishlist } from "../lib/useWishlist";
 
 const topLink = ({ isActive }) =>
   isActive
@@ -20,12 +21,13 @@ const Navbar = () => {
   const [open, setOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const { dark, toggle } = useTheme();
-  
+  const { count } = useCart();
 
- const { count } = useCart();
+  const { count: wishCount } = useWishlist();
+
 const { limit, used, left } = useBudget();
 const over = left < 0;
-const label = over ? `${formatINR(-left)} over` : `${formatINR(left)} left`;
+const label = leftLabel(left);
 
   return (
     <>
@@ -85,7 +87,7 @@ const label = over ? `${formatINR(-left)} over` : `${formatINR(left)} left`;
               className="hidden items-center gap-5 text-[15px] font-medium md:flex"
             >
               <NavLink to="/wishlist" className={topLink}>
-                Wishlist ({COUNTS.wishlist})
+                Wishlist ({wishCount})
               </NavLink>
               <NavLink to="/compare" className={topLink}>
                 Compare
@@ -156,7 +158,7 @@ const label = over ? `${formatINR(-left)} over` : `${formatINR(left)} left`;
                 onClick={() => setOpen(false)}
                 className="block py-3 font-medium"
               >
-                Wishlist ({COUNTS.wishlist})
+                Wishlist ({wishCount})
               </Link>
               <Link
                 to="/compare"

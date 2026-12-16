@@ -3,12 +3,15 @@ import { formatINR } from "../lib/format";
 import Badge from "./Badge";
 import Button from "./Button";
 import { useCart } from "../lib/useCart";
+import { useWishlist } from "../lib/useWishlist";
 
-const ProductCard = ({ product, saved = false }) => {
+const ProductCard = ({ product }) => {
   // inside the component, add `inStock` to your destructured fields:
   const { id, title, thumbnail, price, mrp, discount, rating, inStock } =
     product;
   const { addItem } = useCart();
+  const { has, toggle } = useWishlist();
+  const saved = has(id);
 
   return (
     <article className="flex flex-col rounded-xl border border-line bg-panel p-3 shadow-card transition hover:-translate-y-0.5 hover:shadow-pop">
@@ -25,6 +28,7 @@ const ProductCard = ({ product, saved = false }) => {
           <Badge className="absolute left-2 top-2">-{discount}%</Badge>
         )}
         <button
+          onClick={() => toggle(id)}
           type="button"
           aria-label={saved ? "Remove from wishlist" : "Save to wishlist"}
           aria-pressed={saved}

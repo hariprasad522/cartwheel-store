@@ -1,14 +1,19 @@
+import { useContext } from "react";
+import { BudgetContext } from "../context/budgetContext";
 import { useCart } from "./useCart";
 import { getBudgetStatus } from "../lib/budget";
-import { BUDGET } from "../data/mock";
 
 export const useBudget = () => {
+  const settings = useContext(BudgetContext);
+  if (!settings) throw new Error("useBudget must be used inside <BudgetProvider>");
+
   const { subtotal } = useCart();
-  const limit = BUDGET.limit; // L3 will make this real, settable state
+  const { limit, setLimit } = settings;
 
   return {
     limit,
-    used: subtotal, // what the cart costs IS what you've used
+    setLimit,
+    used: subtotal,
     left: limit - subtotal,
     status: getBudgetStatus(subtotal, limit),
   };
