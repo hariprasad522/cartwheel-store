@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink } from "react-router";
+import { Link, NavLink, useNavigate } from "react-router";
 import BudgetRing from "./BudgetRing";
 import Container from "./Container";
 import { CATEGORIES } from "../lib/categories";
@@ -14,6 +14,7 @@ import { useWishlist } from "../lib/useWishlist";
 import { useCompare } from "../lib/useCompare";
 
 
+
 const topLink = ({ isActive }) =>
   isActive
     ? "font-bold underline decoration-marigold decoration-2 underline-offset-8"
@@ -24,6 +25,7 @@ const Navbar = () => {
   const [cartOpen, setCartOpen] = useState(false);
   const { dark, toggle } = useTheme();
   const { count } = useCart();
+  const navigate = useNavigate();
 
   const { count: wishCount } = useWishlist();
   const { count: compareCount } = useCompare();
@@ -68,20 +70,23 @@ const label = leftLabel(left);
 
           {/* search */}
           <form
-            role="search"
-            onSubmit={(e) => e.preventDefault()}
-            className="order-last flex w-full md:order-none md:flex-1"
-          >
-            <label htmlFor="search" className="sr-only">
-              Search products
-            </label>
-            <input
-              id="search"
-              type="search"
-              placeholder="Search kurtas, headphones, yoga mats…"
-              className="min-h-11 min-w-0 flex-1 rounded-full border border-line bg-panel px-4 text-sm placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
-            />
-          </form>
+  role="search"
+  onSubmit={(e) => {
+    e.preventDefault();
+    const q = String(new FormData(e.currentTarget).get("q") ?? "").trim();
+    navigate(q ? `/products?q=${encodeURIComponent(q)}` : "/products");
+  }}
+  className="order-last flex w-full md:order-none md:flex-1"
+>
+  <label htmlFor="search" className="sr-only">Search products</label>
+  <input
+    id="search"
+    name="q"
+    type="search"
+    placeholder="Search kurtas, headphones, yoga mats…"
+    className="min-h-11 min-w-0 flex-1 rounded-full border border-line bg-panel px-4 text-sm placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-ink"
+  />
+</form>
 
           {/* right side */}
           <div className="ml-auto flex items-center gap-3 md:gap-5">

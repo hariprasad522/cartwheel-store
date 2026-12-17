@@ -16,12 +16,15 @@ export const loadCompare = () => {
 // Highest rating per rupee, among products rated MIN_RATING or more.
 // If none are rated that high, consider them all.
 // With fewer than 2 products there is nothing to compare, so there is no winner.
+
+
+export const valueScore = (p) => (p.price > 0 ? p.rating / p.price : 0);
+
 export const pickBestValue = (products) => {
   if (products.length < 2) return null;
 
-  const score = (p) => (p.price > 0 ? p.rating / p.price : 0);
   const eligible = products.filter((p) => p.rating >= MIN_RATING);
   const pool = eligible.length > 0 ? eligible : products;
 
-  return pool.reduce((best, p) => (score(p) > score(best) ? p : best));
+  return pool.reduce((best, p) => (valueScore(p) > valueScore(best) ? p : best));
 };

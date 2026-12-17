@@ -2,10 +2,12 @@ import { useRef } from "react";
 import Button from "../Button";
 import FilterPanel from "./FilterPanel";
 import { useModal } from "../../lib/useModal";
+import { useListingFilters } from "../../lib/useListingFilters";
 
-const FilterSheet = ({ onClose, count, selected }) => {
+const FilterSheet = ({ onClose, count, showCategories }) => {
   const panelRef = useRef(null);
   useModal(panelRef, onClose);
+  const { clear } = useListingFilters();
 
   return (
     <div className="fixed inset-0 z-50 lg:hidden">
@@ -30,10 +32,10 @@ const FilterSheet = ({ onClose, count, selected }) => {
           </button>
         </div>
 
-        <FilterPanel selected={selected} />
+        <FilterPanel showCategories={showCategories} />
 
         <div className="sticky bottom-0 -mx-5 -mb-5 mt-6 flex gap-3 border-t border-line bg-panel p-4">
-          <Button variant="outline" className="flex-1">Clear</Button>
+          <Button variant="outline" className="flex-1" onClick={clear}>Clear</Button>
           <Button className="flex-1" onClick={onClose}>Show {count} products</Button>
         </div>
       </div>

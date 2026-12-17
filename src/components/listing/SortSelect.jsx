@@ -1,20 +1,21 @@
-const OPTIONS = [
-  { value: "value", label: "Best value" },
-  { value: "price-asc", label: "Price: low to high" },
-  { value: "price-desc", label: "Price: high to low" },
-  { value: "rating", label: "Top rated" },
-];
+import { useListingFilters } from "../../lib/useListingFilters";
+import { SORTS } from "../../lib/filters";
 
-const SortSelect = ({ className = "" }) => (
-  <select
-    aria-label="Sort by"
-    defaultValue="value"
-    className={`min-h-11 rounded-lg border border-line bg-panel px-3 text-sm font-medium ${className}`}
-  >
-    {OPTIONS.map((o) => (
-      <option key={o.value} value={o.value}>{o.label}</option>
-    ))}
-  </select>
-);
+const SortSelect = ({ className = "" }) => {
+  const { filters, update } = useListingFilters();
+
+  return (
+    <select
+      aria-label="Sort by"
+      value={filters.sort}
+      onChange={(e) => update({ sort: e.target.value })}
+      className={`min-h-11 rounded-lg border border-line bg-panel px-3 text-sm font-medium ${className}`}
+    >
+      {SORTS.map((s) => (
+        <option key={s.value} value={s.value}>{s.label}</option>
+      ))}
+    </select>
+  );
+};
 
 export default SortSelect;

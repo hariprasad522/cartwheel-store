@@ -40,13 +40,14 @@ const Category = () => {
 
   return (
     <ProductListing
-      key={slug}
-      title={title}
-      crumbs={[{ label: "Home", to: "/" }, { label: "Products", to: "/products" }, { label: title }]}
-      products={list}
-      loading={loading}
-      category={category}
-    />
+  key={slug}
+  title={title}
+  crumbs={[{ label: "Home", to: "/" }, { label: "Products", to: "/products" }, { label: title }]}
+  products={list}
+  loading={loading}
+  category={category}
+  showCategories={false}
+/>
   );
 };
 
