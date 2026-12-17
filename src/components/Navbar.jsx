@@ -11,6 +11,8 @@ import { useCart } from "../lib/useCart";
 import { useBudget } from "../lib/useBudget";
 import { leftLabel } from "../lib/budget";
 import { useWishlist } from "../lib/useWishlist";
+import { useCompare } from "../lib/useCompare";
+
 
 const topLink = ({ isActive }) =>
   isActive
@@ -24,6 +26,7 @@ const Navbar = () => {
   const { count } = useCart();
 
   const { count: wishCount } = useWishlist();
+  const { count: compareCount } = useCompare();
 
 const { limit, used, left } = useBudget();
 const over = left < 0;
@@ -90,7 +93,7 @@ const label = leftLabel(left);
                 Wishlist ({wishCount})
               </NavLink>
               <NavLink to="/compare" className={topLink}>
-                Compare
+                Compare{compareCount > 0 && ` (${compareCount})`}
               </NavLink>
             </nav>
 
@@ -165,7 +168,7 @@ const label = leftLabel(left);
                 onClick={() => setOpen(false)}
                 className="block border-t border-line py-3 font-medium"
               >
-                Compare
+                Compare{compareCount > 0 && ` (${compareCount})`}
               </Link>
 
               <button

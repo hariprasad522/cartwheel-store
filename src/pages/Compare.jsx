@@ -1,11 +1,13 @@
 import { useProducts } from "../lib/useProducts";
+import { useCompare } from "../lib/useCompare";
 import Container from "../components/Container";
 import ErrorState from "../components/ErrorState";
 import StateMessage from "../components/StateMessage";
 import CompareTable from "../components/compare/CompareTable";
 
 const Compare = () => {
-  const { products, loading, error } = useProducts();
+  const { loading, error } = useProducts();
+  const { items, remove } = useCompare();
 
   if (error) {
     return (
@@ -15,9 +17,7 @@ const Compare = () => {
     );
   }
 
-  // Design phase: pretend the first 3 products were picked for comparison.
-  const picked = products.slice(0, 3);
-  const isEmpty = !loading && picked.length === 0;
+  const isEmpty = !loading && items.length === 0;
 
   return (
     <Container className="pt-7">
@@ -25,7 +25,8 @@ const Compare = () => {
         Compare products
       </h1>
       <p className="mt-2 text-muted">
-        Up to 3 products. Best value is marked with text, not colour alone.
+        Up to 3 products. Best value is marked with text, not colour alone: it means the
+        highest rating per rupee among products rated 3.5 or more.
       </p>
 
       {isEmpty ? (
@@ -38,13 +39,19 @@ const Compare = () => {
           />
         </div>
       ) : (
-        <div className="mt-4 overflow-x-auto rounded-xl border border-line bg-panel shadow-card">
-          {loading ? (
-            <div className="h-72 animate-pulse bg-line" />
-          ) : (
-            <CompareTable products={picked} />
+        <>
+          <div className="mt-4 overflow-x-auto rounded-xl border border-line bg-panel shadow-card">
+            {loading ? (
+              <div className="h-72 animate-pulse bg-line" />
+            ) : (
+              <CompareTable products={items} onRemove={remove} />
+            )}
+          </div>
+
+          {!loading && items.length === 1 && (
+            <p className="mt-3 text-muted">Add at least one more product to see which is best.</p>
           )}
-        </div>
+        </>
       )}
     </Container>
   );

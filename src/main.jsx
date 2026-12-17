@@ -6,6 +6,7 @@ import ProductsProvider from "./context/ProductsProvider.jsx";
 import CartProvider from "./context/CartProvider.jsx";
 import BudgetProvider from "./context/BudgetProvider.jsx";
 import WishlistProvider from "./context/WishlistProvider.jsx";
+import CompareProvider from "./context/CompareProvider.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
@@ -14,7 +15,9 @@ createRoot(document.getElementById("root")).render(
         <BudgetProvider>
           <CartProvider>
             <WishlistProvider>
-              <App />
+              <CompareProvider>
+                <App />
+              </CompareProvider>
             </WishlistProvider>
           </CartProvider>
         </BudgetProvider>

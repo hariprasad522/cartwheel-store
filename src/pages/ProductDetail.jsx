@@ -14,12 +14,15 @@ import ErrorState from "../components/ErrorState";
 import StateMessage from "../components/StateMessage";
 import { useState } from "react";
 import { useCart } from "../lib/useCart";
+import { useCompare } from "../lib/useCompare";
 
 const ProductDetail = () => {
   const { id } = useParams();
   const { products, loading, error } = useProducts();
   const { addItem } = useCart();
   const [quantity, setQuantity] = useState(1);
+  const { has: inCompare, toggle: toggleCompare } = useCompare();
+  const [compareNote, setCompareNote] = useState(null);
 
   if (error) {
     return (
@@ -52,6 +55,15 @@ const ProductDetail = () => {
       </Container>
     );
   }
+
+  const onCompare = () => {
+    const result = toggleCompare(product.id);
+    setCompareNote(
+      result === "full"
+        ? "You can compare up to 3 products. Remove one first."
+        : null,
+    );
+  };
 
   const total = product.price * quantity;
 
@@ -142,8 +154,28 @@ const ProductDetail = () => {
                 Add to cart
               </Button>
             </div>
-            <Button variant="outline">Compare</Button>
+            <Button
+              variant="outline"
+              aria-pressed={inCompare(product.id)}
+              onClick={onCompare}
+            >
+              {inCompare(product.id) ? "✓ In compare" : "Compare"}
+            </Button>
           </div>
+
+          <p
+            aria-live="polite"
+            className="mt-2 min-h-5 text-sm font-medium text-over"
+          >
+            {compareNote && (
+              <>
+                ⚠ {compareNote}{" "}
+                <Link to="/compare" className="underline">
+                  Open compare
+                </Link>
+              </>
+            )}
+          </p>
 
           <BudgetCheck price={total} />
         </div>
