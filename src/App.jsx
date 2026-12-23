@@ -18,26 +18,7 @@ import ScrollToTop from "./components/ScrollToTop";
 function App() {
   return (
     <div className="flex min-h-screen flex-col bg-page text-ink">
-      {/* <div className="fixed right-4 top-4 z-50 grid max-w-[calc(100vw-2rem)] gap-2">
-        <Toast
-          action={
-            <Link to="/cart" className="underline">
-              View
-            </Link>
-          }
-        >
-          ✓ Added to cart
-        </Toast>
-        <Toast
-          action={
-            <button type="button" className="underline">
-              Undo
-            </button>
-          }
-        >
-          <span className="text-marigold">♥</span> Saved to wishlist
-        </Toast>
-      </div> */}
+      
 
       <ScrollToTop />
       <a

@@ -2,16 +2,18 @@ import { Link } from "react-router";
 import { formatINR } from "../lib/format";
 import Badge from "./Badge";
 import Button from "./Button";
-import { useCart } from "../lib/useCart";
+import { useAddToCart } from "../lib/useAddToCart";
 import { useWishlist } from "../lib/useWishlist";
+import { useWishlistToggle } from "../lib/useWishlistToggle";
 
 const ProductCard = ({ product }) => {
-  // inside the component, add `inStock` to your destructured fields:
   const { id, title, thumbnail, price, mrp, discount, rating, inStock } =
     product;
-  const { addItem } = useCart();
-  const { has, toggle } = useWishlist();
+
+  const { has } = useWishlist();
   const saved = has(id);
+  const toggleSaved = useWishlistToggle();
+  const addToCart = useAddToCart();
 
   return (
     <article className="flex flex-col rounded-xl border border-line bg-panel p-3 shadow-card transition hover:-translate-y-0.5 hover:shadow-pop">
@@ -28,7 +30,7 @@ const ProductCard = ({ product }) => {
           <Badge className="absolute left-2 top-2">-{discount}%</Badge>
         )}
         <button
-          onClick={() => toggle(id)}
+          onClick={() =>  toggleSaved(product)}
           type="button"
           aria-label={saved ? "Remove from wishlist" : "Save to wishlist"}
           aria-pressed={saved}
@@ -68,7 +70,7 @@ const ProductCard = ({ product }) => {
         <Button
           className="w-full"
           disabled={!inStock}
-          onClick={() => addItem(id)}
+          onClick={() => addToCart(product)}
         >
           {inStock ? "Add to cart" : "Out of stock"}
         </Button>

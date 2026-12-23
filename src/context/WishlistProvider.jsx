@@ -17,17 +17,24 @@ const WishlistProvider = ({ children }) => {
 
   const has = (id) => ids.includes(id);
 
-  // One function for both directions: save if absent, remove if present.
-  const toggle = (id) =>
-    setIds((current) =>
-      current.includes(id) ? current.filter((x) => x !== id) : [id, ...current]
-    );
+   const save = (id) => setIds((current) => (current.includes(id) ? current : [id, ...current]));
+  const unsave = (id) => setIds((current) => current.filter((x) => x !== id));
+
+  // Decides from the ids at click time, and says what it did.
+  const toggle = (id) => {
+    if (ids.includes(id)) {
+      unsave(id);
+      return "removed";
+    }
+    save(id);
+    return "added";
+  };
 
   // Join each id with its product, newest first. Skip ids not in the catalogue.
   const saved = ids.map((id) => products.find((p) => p.id === id)).filter(Boolean);
 
   return (
-    <WishlistContext.Provider value={{ ids, saved, count: ids.length, has, toggle }}>
+    <WishlistContext.Provider value={{ ids, saved, count: ids.length, has, toggle, save, unsave }}>
       {children}
     </WishlistContext.Provider>
   );

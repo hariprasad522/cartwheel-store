@@ -2,12 +2,14 @@ import { Link } from "react-router";
 import QuantityStepper from "../QuantityStepper";
 import { formatINR } from "../../lib/format";
 import { useCart } from "../../lib/useCart";
+import { useToast } from "../../lib/useToast";
 
 
 
 const CartItem = ({ product, qty }) => {
   const { id, title, thumbnail, price } = product;
-const { setQty, removeItem } = useCart();
+const { setQty, removeItem, addItem } = useCart();
+const { show } = useToast();
 
   return (
     <li className="flex flex-wrap gap-4 rounded-xl border border-line bg-panel p-4 shadow-card sm:flex-nowrap sm:items-center">
@@ -25,7 +27,15 @@ const { setQty, removeItem } = useCart();
         <p className="text-sm text-muted">{formatINR(price)} each</p>
         <button
   type="button"
-  onClick={() => removeItem(id)}
+ onClick={() => {
+  removeItem(id);
+  show({
+    key: "cart-remove",
+    icon: "✓",
+    message: "Removed from cart",
+    action: { label: "Undo", onClick: () => addItem(id, qty) },
+  });
+}}
   aria-label={`Remove ${title} from cart`}
   className="mt-1 py-1.5 text-sm text-over underline"
 >

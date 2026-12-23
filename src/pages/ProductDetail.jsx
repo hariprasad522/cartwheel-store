@@ -13,16 +13,19 @@ import { formatINR } from "../lib/format";
 import ErrorState from "../components/ErrorState";
 import StateMessage from "../components/StateMessage";
 import { useState } from "react";
-import { useCart } from "../lib/useCart";
 import { useCompare } from "../lib/useCompare";
+import { useAddToCart } from "../lib/useAddToCart";
+import { useToast } from "../lib/useToast";
+import { MAX_COMPARE } from "../lib/compare";
 
 const ProductDetail = () => {
   const { id } = useParams();
   const { products, loading, error } = useProducts();
-  const { addItem } = useCart();
+  const addToCart = useAddToCart();
+  const { show } = useToast()
   const [quantity, setQuantity] = useState(1);
   const { has: inCompare, toggle: toggleCompare } = useCompare();
-  const [compareNote, setCompareNote] = useState(null);
+  
 
   if (error) {
     return (
@@ -57,13 +60,21 @@ const ProductDetail = () => {
   }
 
   const onCompare = () => {
-    const result = toggleCompare(product.id);
-    setCompareNote(
-      result === "full"
-        ? "You can compare up to 3 products. Remove one first."
-        : null,
-    );
-  };
+  const result = toggleCompare(product.id);
+
+  if (result === "full") {
+    show({
+      key: "compare",
+      icon: "⚠",
+      message: `You can compare up to ${MAX_COMPARE} products. Remove one first.`,
+      action: { label: "Open compare", to: "/compare" },
+    });
+  } else if (result === "added") {
+    show({ key: "compare", icon: "✓", message: "Added to compare", action: { label: "View", to: "/compare" } });
+  } else {
+    show({ key: "compare", icon: "✓", message: "Removed from compare" });
+  }
+};
 
   const total = product.price * quantity;
 
@@ -149,7 +160,7 @@ const ProductDetail = () => {
                 variant="accent"
                 className="w-full"
                 disabled={!product.inStock}
-                onClick={() => addItem(product.id, quantity)}
+                onClick={() => addToCart(product, quantity)}
               >
                 Add to cart
               </Button>
@@ -163,7 +174,7 @@ const ProductDetail = () => {
             </Button>
           </div>
 
-          <p
+          {/* <p
             aria-live="polite"
             className="mt-2 min-h-5 text-sm font-medium text-over"
           >
@@ -175,7 +186,7 @@ const ProductDetail = () => {
                 </Link>
               </>
             )}
-          </p>
+          </p> */}
 
           <BudgetCheck price={total} />
         </div>
@@ -184,7 +195,7 @@ const ProductDetail = () => {
       <MobileBuyBar
         total={total}
         disabled={!product.inStock}
-        onAdd={() => addItem(product.id, quantity)}
+        onAdd={() => addToCart(product, quantity)}
       />
     </Container>
   );
