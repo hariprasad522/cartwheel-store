@@ -7,7 +7,7 @@ const PINNED_ID = null;
 export const pickDeal = (products, today = new Date()) => {
   const inStock = products.filter((p) => p.inStock);
   if (inStock.length === 0) return null;
-TODO
+
   if (PINNED_ID !== null) {
     const pinned = inStock.find((p) => p.id === PINNED_ID);
     if (pinned) return pinned;
