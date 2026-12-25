@@ -1,19 +1,13 @@
-import { useEffect, useState } from "react";
+import { useStoredState } from "../lib/useStoredState";
 import { CompareContext } from "./compareContext";
 import { COMPARE_KEY, MAX_COMPARE, loadCompare } from "../lib/compare";
 import { useProducts } from "../lib/useProducts";
 
 const CompareProvider = ({ children }) => {
   const { products } = useProducts();
-  const [ids, setIds] = useState(loadCompare);
+  const [ids, setIds] = useStoredState(COMPARE_KEY, loadCompare);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(COMPARE_KEY, JSON.stringify(ids));
-    } catch {
-      // storage blocked: compare still works for this visit
-    }
-  }, [ids]);
+  
 
   const has = (id) => ids.includes(id);
 

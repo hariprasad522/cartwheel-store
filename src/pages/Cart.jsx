@@ -5,11 +5,13 @@ import OrderSummary from "../components/cart/OrderSummary";
  import ErrorState from "../components/ErrorState";
  import StateMessage from "../components/StateMessage";
  import { useCart } from "../lib/useCart";
+ import { useFocusOnShrink } from "../lib/useFocusOnShrink";
 
 const Cart = () => {
 
    const { loading, error } = useProducts();
   const { lines, subtotal } = useCart();
+  useFocusOnShrink(lines.length);
  
 
 if (error) {
@@ -35,9 +37,13 @@ if (!loading && lines.length === 0) {
 }
   return (
     <Container className="pt-7">
-      <h1 className="mb-6 font-display text-4xl font-bold tracking-tight md:text-[44px]">
-        Your cart
-      </h1>
+      <h1
+  id="page-heading"
+  tabIndex={-1}
+  className="mb-6 font-display text-4xl font-bold tracking-tight outline-none md:text-[44px]"
+>
+  Your cart
+</h1>
 
       <div className="grid gap-8 lg:grid-cols-[1.6fr_1fr]">
         <ul className="grid gap-4">

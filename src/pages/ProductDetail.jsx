@@ -109,6 +109,7 @@ const ProductDetail = () => {
 
       <div className="mt-6 grid gap-8 lg:grid-cols-2 lg:gap-14">
         <Gallery
+        key={product.id}
           images={product.images.length ? product.images : [product.thumbnail]}
           title={product.title}
         />

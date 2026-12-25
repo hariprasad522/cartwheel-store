@@ -18,9 +18,13 @@ const StateMessage = ({
       }`}
     >
       {before}
-      <Heading className={`font-display text-2xl font-bold ${isError ? "text-over" : ""}`}>
-        {title}
-      </Heading>
+      <Heading
+  id={Heading === "h1" ? "page-heading" : undefined}
+  tabIndex={-1}
+  className={`font-display text-2xl font-bold outline-none ${isError ? "text-over" : ""}`}
+>
+  {title}
+</Heading>
       <p className="mt-2 text-muted">{text}</p>
       {action && (
         <Button to={action.to} onClick={action.onClick} className="mt-5">

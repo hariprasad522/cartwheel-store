@@ -5,10 +5,12 @@ import ErrorState from "../components/ErrorState";
 import ProductCard from "../components/ProductCard";
 import ProductCardSkeleton from "../components/ProductCardSkeleton";
 import StateMessage from "../components/StateMessage";
+import { useFocusOnShrink } from "../lib/useFocusOnShrink";
 
 const Wishlist = () => {
   const { loading, error } = useProducts();
   const { saved } = useWishlist();
+  useFocusOnShrink(saved.length);
 
   if (error) {
     return (
@@ -32,7 +34,11 @@ const Wishlist = () => {
 
   return (
     <Container className="pt-7">
-      <h1 className="font-display text-4xl font-bold tracking-tight md:text-[44px]">
+      <h1
+  id="page-heading"
+  tabIndex={-1}
+  className="font-display text-4xl font-bold tracking-tight outline-none md:text-[44px]"
+>
         Wishlist
         {!loading && (
           <span className="ml-3 font-sans text-xl font-normal tracking-normal text-muted">

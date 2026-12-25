@@ -20,7 +20,7 @@ const OrderSummary = ({ subtotal }) => {
 
       <BudgetStatusBox subtotal={subtotal} limit={limit} />
 
-      <Button variant="accent" className="mt-4 w-full">Checkout</Button>
+      <Button variant="accent" to="/checkout" className="mt-4 w-full">Checkout</Button>
     </aside>
   );
 };

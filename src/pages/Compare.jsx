@@ -4,10 +4,12 @@ import Container from "../components/Container";
 import ErrorState from "../components/ErrorState";
 import StateMessage from "../components/StateMessage";
 import CompareTable from "../components/compare/CompareTable";
+import { useFocusOnShrink } from "../lib/useFocusOnShrink";
 
 const Compare = () => {
   const { loading, error } = useProducts();
   const { items, remove } = useCompare();
+  useFocusOnShrink(items.length);
 
   if (error) {
     return (
@@ -21,9 +23,13 @@ const Compare = () => {
 
   return (
     <Container className="pt-7">
-      <h1 className="font-display text-4xl font-bold tracking-tight md:text-[44px]">
-        Compare products
-      </h1>
+      <h1
+  id="page-heading"
+  tabIndex={-1}
+  className="font-display text-4xl font-bold tracking-tight outline-none md:text-[44px]"
+>
+  Compare products
+</h1>
       <p className="mt-2 text-muted">
         Up to 3 products. Best value is marked with text, not colour alone: it means the
         highest rating per rupee among products rated 3.5 or more.

@@ -1,4 +1,5 @@
 import { formatINR } from "./format";
+import { readJSON } from "./storage";
 
 export const getBudgetStatus = (used, limit) => {
   if (!limit) return "safe";
@@ -41,13 +42,7 @@ export const parseBudget = (text) => {
   return n >= MIN_LIMIT && n <= MAX_LIMIT ? n : null;
 };
 
-export const loadBudget = () => {
-  try {
-    return parseBudget(localStorage.getItem(BUDGET_KEY) ?? "") ?? DEFAULT_LIMIT;
-  } catch {
-    return DEFAULT_LIMIT;
-  }
-};
+export const loadBudget = () => parseBudget(String(readJSON(BUDGET_KEY, ""))) ?? DEFAULT_LIMIT;
 
 // "₹3,000 left" or "₹1,000 over"
 export const leftLabel = (left) =>

@@ -8,6 +8,8 @@ import FeaturedProducts from "../components/Home/FeaturedProducts";
 import CompareBanner from "../components/Home/CompareBanner";
 import TrustStrip from "../components/Home/TrustStrip";
 import ErrorState from "../components/ErrorState";
+import { pickDeal } from "../lib/deals";
+
 
 const Home = () => {
   const { products, error } = useProducts();
@@ -31,6 +33,7 @@ if (error) {
       <FeaturedProducts products={products.slice(4, 8)} />
       <CompareBanner products={products.slice(8, 11)} />
       <TrustStrip />
+      <DealOfTheDay product={pickDeal(products)} />
     </>
   );
 };

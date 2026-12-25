@@ -1,20 +1,14 @@
-import { useEffect, useState } from "react";
+import { useStoredState } from "../lib/useStoredState";
 import { CartContext } from "./cartContext";
 import { CART_KEY, clampQty, loadCart } from "../lib/cart";
 import { useProducts } from "../lib/useProducts";
 
 const CartProvider = ({ children }) => {
   const { products } = useProducts();
-  const [items, setItems] = useState(loadCart); // runs loadCart once, on first render
+ const [items, setItems] = useStoredState(CART_KEY, loadCart);
 
-  // Save every change.
-  useEffect(() => {
-    try {
-      localStorage.setItem(CART_KEY, JSON.stringify(items));
-    } catch {
-      // storage blocked (private mode): the cart still works for this visit
-    }
-  }, [items]);
+ 
+
 
   const addItem = (id, qty = 1) =>
     setItems((current) => {

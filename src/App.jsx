@@ -7,15 +7,18 @@ import Compare from "./pages/Compare";
 import Cart from "./pages/Cart";
 import Category from "./pages/Category";
 import NotFound from "./pages/NotFound";
-import { Route, Routes } from "react-router";
+import { Route, Routes, useLocation } from "react-router";
 import Products from "./pages/Products";
 import ProductDetail from "./pages/ProductDetail";
-import Toast from "./components/Toast";
-import { Link } from "react-router";
-
 import ScrollToTop from "./components/ScrollToTop";
+import Checkout from "./pages/Checkout"
+import ErrorBoundary from "./components/ErrorBoundary";
+
 
 function App() {
+
+  const { pathname } = useLocation();
+
   return (
     <div className="flex min-h-screen flex-col bg-page text-ink">
       
@@ -31,16 +34,21 @@ function App() {
       <Navbar />
 
      <main id="main" tabIndex={-1} className="flex-1">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/products" element={<Products />} />
-          <Route path="/product/:id" element={<ProductDetail />} />
-          <Route path="/wishlist" element={<Wishlist />} />
-          <Route path="/compare" element={<Compare />} />
-          <Route path="/cart" element={<Cart />} />
-          <Route path="/category/:slug" element={<Category />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
+
+        <ErrorBoundary key={pathname}>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/products" element={<Products />} />
+            <Route path="/product/:id" element={<ProductDetail />} />
+            <Route path="/wishlist" element={<Wishlist />} />
+            <Route path="/compare" element={<Compare />} />
+            <Route path="/cart" element={<Cart />} />
+            <Route path="/category/:slug" element={<Category />} />
+            <Route path="*" element={<NotFound />} />
+            <Route path="/checkout" element={<Checkout />} />
+          </Routes>
+        </ErrorBoundary>
+
       </main>
       <Footer />
     </div>

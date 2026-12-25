@@ -1,19 +1,13 @@
-import { useEffect, useState } from "react";
+import { useStoredState } from "../lib/useStoredState";
 import { WishlistContext } from "./wishlistContext";
 import { WISHLIST_KEY, loadWishlist } from "../lib/wishlist";
 import { useProducts } from "../lib/useProducts";
 
 const WishlistProvider = ({ children }) => {
   const { products } = useProducts();
-  const [ids, setIds] = useState(loadWishlist);
+  const [ids, setIds] = useStoredState(WISHLIST_KEY, loadWishlist);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(WISHLIST_KEY, JSON.stringify(ids));
-    } catch {
-      // storage blocked: the wishlist still works for this visit
-    }
-  }, [ids]);
+ 
 
   const has = (id) => ids.includes(id);
 

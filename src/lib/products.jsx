@@ -1,5 +1,4 @@
 import { categoryOf } from "./categories";
-import { formatINR } from "./format";
 
 const USD_TO_INR = 83;
 
