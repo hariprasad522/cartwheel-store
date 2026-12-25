@@ -1,6 +1,5 @@
 import { getBudgetStatus } from "../lib/budget";
 
-// Full class names so Tailwind can see them (same trick as Button).
 const STROKE = {
   safe: "stroke-safe",
   warn: "stroke-warn",

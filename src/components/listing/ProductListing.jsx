@@ -27,7 +27,7 @@ const ProductListing = ({
   const { filters, update, clear } = useListingFilters();
   const { left } = useBudget();
 
-  // On category pages the path already picks the category, so ignore ?category=
+ 
   const effective = showCategories ? filters : { ...filters, categories: [] };
   const results = applyFilters(products, effective, left);
   const visible = results.slice(0, filters.show);

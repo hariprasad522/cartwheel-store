@@ -6,7 +6,7 @@ import { useAddToCart } from "../../lib/useAddToCart";
 import { formatINR } from "../../lib/format";
 
 const DealOfTheDay = ({ product }) => {
-  const addToCart = useAddToCart(); // hooks first, then the early return
+  const addToCart = useAddToCart(); 
   if (!product) return null;
 
   return (
