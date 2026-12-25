@@ -29,11 +29,11 @@ if (error) {
       <Hero products={products.slice(0, 4)} />
       <ShopByBudget />
       <ShopByCategory products={products} />
-      <DealOfTheDay product={products[1]} />
+      <DealOfTheDay product={pickDeal(products)} />
       <FeaturedProducts products={products.slice(4, 8)} />
       <CompareBanner products={products.slice(8, 11)} />
       <TrustStrip />
-      <DealOfTheDay product={pickDeal(products)} />
+      
     </>
   );
 };

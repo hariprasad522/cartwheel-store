@@ -13,7 +13,7 @@ const DealOfTheDay = ({ product }) => {
     <Container className="mt-14">
       <div className="grid overflow-hidden rounded-xl border border-line bg-marigold-soft shadow-card md:grid-cols-2">
         <div className="p-8 md:p-10">
-          <Badge tone="ink">Best deal right now · {product.discount}% off</Badge>
+          <Badge tone="ink">Today’s deal · {product.discount}% off</Badge>
           <h2 className="mt-4 font-display text-4xl font-bold tracking-tight md:text-[40px]">
             {product.title}
           </h2>
